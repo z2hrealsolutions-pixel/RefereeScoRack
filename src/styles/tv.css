@@ -227,8 +227,9 @@
   color: var(--paper);
 }
 
+/* the winner's score is the same bright white as the winner's name */
 .tv-res-score.tv-win-score {
-  color: var(--lamp);
+  color: var(--paper);
   font-weight: 700;
 }
 

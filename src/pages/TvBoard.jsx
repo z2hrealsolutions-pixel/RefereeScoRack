@@ -34,7 +34,7 @@ function Court({ card }) {
 }
 
 // One finished match is two lines: its type and stage on the left, then the two teams with
-// their scores underneath each other. Only the winner's score is picked out, in dark turquoise.
+// their scores underneath each other. The winner's score is the same bright white as the winner's name; the loser's name and score are light grey.
 function ResultsTable({ cards }) {
   const table = useRef(null);
 

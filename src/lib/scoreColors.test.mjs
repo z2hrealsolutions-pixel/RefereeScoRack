@@ -27,7 +27,7 @@ check('a finished bracket match: only the winner\'s score is dark turquoise, the
 check('a live bracket match shows its score in white', colour(pub, '.bk-live .bk-score') === 'paper');
 check('a finished score in the referee screens is turquoise (list, final panel, rubbers), in the small-text shade so it reads in both themes', colour(app, '.score-final') === 'lamp-small');
 check('a live score in the referee list is white, only the LIVE tag is coloured', colour(app, '.live-score') === 'paper' && colour(app, '.live') === 'lamp-text');
-check('on the TV board only the winner\'s score is dark turquoise', colour(tv, '.tv-res-score.tv-win-score') === 'lamp');
+check('on the TV board the winner\'s score is the same bright white as the winner\'s name', colour(tv, '.tv-res-score.tv-win-score') === 'paper' && colour(tv, '.tv-res-team') === 'paper');
 check('...and the losing team\'s name and score are the same light grey', colour(tv, '.tv-res-team.tv-lose,\n.tv-res-score.tv-lose') === 'mist');
 check('the TV results table has the four columns: type, stage, team, score', ['.tv-res-type', '.tv-res-stage', '.tv-res-team', '.tv-res-score'].every((c) => body(tv, c) !== null || tv.includes(c)));
 
