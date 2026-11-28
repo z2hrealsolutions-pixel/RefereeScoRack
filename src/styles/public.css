@@ -130,14 +130,14 @@
   color: var(--paper);
 }
 
-/* finished: only the winner's score is dark turquoise (the name stays bold white). The other
+/* finished: the winner's score is the same bold bright white as the winner's name. The other
    score keeps the colour of its team's name, light grey. */
 .pm-card.pm-final .pm-score {
   color: var(--mist);
 }
 
 .pm-card.pm-final .pm-win .pm-score {
-  color: var(--lamp-score);
+  color: var(--paper);
 }
 
 .pm-detail {
@@ -346,9 +346,9 @@
   color: var(--paper);
 }
 
-/* the winner's score is dark turquoise, the other score is just its team's colour */
+/* the winner's score is the same bright white as the winner's name, the other score is just its team's colour */
 .bk-match.bk-final .bk-win .bk-score {
-  color: var(--lamp-small);
+  color: var(--paper);
 }
 
 .bk-foot {

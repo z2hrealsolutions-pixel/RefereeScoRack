@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Dark turquoise (the logo's #0097b2) means one thing on a score: this match is finished.
-// A live score is plain white, the LIVE tag carries the colour. These are text checks on the
+// On the public pages and the TV a winner's score is the same bright white as the winner's name; the referee
+// screens still show a finished score in turquoise. A live score is plain white, the LIVE tag carries the colour. These are text checks on the
 // stylesheets, the colours themselves were checked on screen in a real browser.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'styles');
@@ -20,10 +20,10 @@ const body = (css, selector) => {
 };
 const colour = (css, selector) => { const b = body(css, selector); const m = b && /(^|[\s;])color:\s*var\(--([a-z-]+)\)/.exec(b); return m ? m[2] : null; };
 
-check('a finished public match card: the winner\'s score is dark turquoise', colour(pub, '.pm-card.pm-final .pm-win .pm-score') === 'lamp-score');
+check('a finished public match card: the winner\'s score is the same bright white as the winner\'s name', colour(pub, '.pm-card.pm-final .pm-win .pm-score') === 'paper' && colour(pub, '.pm-win .pm-name,\n.pm-win .pm-score') === 'paper');
 check('...and the other score is the same light grey as its team\'s name', colour(pub, '.pm-card.pm-final .pm-score') === 'mist' && colour(pub, '.pm-name') === 'mist');
 check('a live public match card shows its score in white', colour(pub, '.pm-live .pm-score') === 'paper');
-check('a finished bracket match: only the winner\'s score is dark turquoise, the other has no colour of its own so it matches its team', colour(pub, '.bk-match.bk-final .bk-win .bk-score') === 'lamp-small' && colour(pub, '.bk-match.bk-final .bk-score') === null);
+check('a finished bracket match: the winner\'s score is the same bright white as the winner\'s name, the other has no colour of its own so it matches its team', colour(pub, '.bk-match.bk-final .bk-win .bk-score') === 'paper' && colour(pub, '.bk-win') === 'paper' && colour(pub, '.bk-match.bk-final .bk-score') === null);
 check('a live bracket match shows its score in white', colour(pub, '.bk-live .bk-score') === 'paper');
 check('a finished score in the referee screens is turquoise (list, final panel, rubbers), in the small-text shade so it reads in both themes', colour(app, '.score-final') === 'lamp-small');
 check('a live score in the referee list is white, only the LIVE tag is coloured', colour(app, '.live-score') === 'paper' && colour(app, '.live') === 'lamp-text');
